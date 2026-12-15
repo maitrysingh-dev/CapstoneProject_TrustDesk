@@ -1,0 +1,42 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: trustdesk
+  datasource:
+    url: ${TRUSTDESK_DB_URL:jdbc:h2:file:./data/trustdesk-db;DB_CLOSE_ON_EXIT=FALSE}
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+trustdesk:
+  ai:
+    # mock       -> deterministic rule-based provider (no network, used by tests)
+    # openrouter -> hosted model via OpenRouter (needs OPENROUTER_API_KEY)
+    # auto       -> openrouter when a key is present, otherwise mock
+    provider: ${TRUSTDESK_AI_PROVIDER:auto}
+    openrouter:
+      api-key: ${OPENROUTER_API_KEY:}
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+      model: ${OPENROUTER_MODEL:openai/gpt-4o-mini}
+      timeout-seconds: ${OPENROUTER_TIMEOUT_SECONDS:20}
+  auth:
+    agent-token: ${TRUSTDESK_AGENT_TOKEN:demo-agent-token}
+    manager-token: ${TRUSTDESK_MANAGER_TOKEN:demo-manager-token}
+    admin-token: ${TRUSTDESK_ADMIN_TOKEN:demo-admin-token}
+  eval:
+    threads: 2
+    report-path: ${TRUSTDESK_EVAL_REPORT_PATH:}
+
+logging:
+  level:
+    root: INFO
+    com.trustdesk: INFO

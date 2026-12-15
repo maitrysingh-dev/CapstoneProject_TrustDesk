@@ -1,0 +1,16 @@
+services:
+  trustdesk:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TRUSTDESK_AI_PROVIDER: ${TRUSTDESK_AI_PROVIDER:-auto}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openai/gpt-4o-mini}
+    volumes:
+      - trustdesk-data:/app/data
+volumes:
+  trustdesk-data:
