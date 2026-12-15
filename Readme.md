@@ -1,3 +1,5 @@
+Capstone Project: TrustDesk
+Capstone Project - TrustDesk
 # TrustDesk — AI Support Operations Agent (Java 21 · Spring Boot · Gradle)
 
 TrustDesk helps a support team handle tickets safely: it **triages** a ticket, **drafts a reply grounded in the
