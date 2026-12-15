@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustDesk</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">T</span> TrustDesk <small>AI support operations</small></div>
+  <div class="who">
+    <label for="role">Signed in as</label>
+    <select id="role">
+      <option value="demo-agent-token">Support agent (Asha)</option>
+      <option value="demo-manager-token">Support manager (Ravi)</option>
+      <option value="demo-admin-token">Admin</option>
+    </select>
+    <span id="health" class="pill"></span>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <h2>Tickets</h2>
+    <div id="tickets" class="list"></div>
+    <h2>Evaluation</h2>
+    <button id="runEval">Run eval suite</button>
+    <div id="evalStatus" class="muted"></div>
+  </aside>
+
+  <section>
+    <div id="evalPanel"></div>
+    <div id="detail"><div class="empty">Select a ticket to begin.</div></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

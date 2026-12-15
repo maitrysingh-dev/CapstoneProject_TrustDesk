@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.trustdesk'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    runtimeOnly 'com.h2database:h2'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = false
+    }
+}
+
+tasks.named('bootJar') {
+    archiveFileName = 'trustdesk.jar'
+}
+
+// One-command evaluation: ./gradlew runEval
+// Runs data/eval_cases.jsonl against the configured AI provider (mock by default),
+// prints the report, and writes docs/EVAL_REPORT.md. Uses an in-memory DB so it never touches app data.
+tasks.register('runEval', JavaExec) {
+    group = 'verification'
+    description = 'Runs the TrustDesk evaluation suite and writes docs/EVAL_REPORT.md'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.trustdesk.TrustDeskApplication'
+    args = ['--eval', '--spring.datasource.url=jdbc:h2:mem:evaldb;DB_CLOSE_DELAY=-1',
+            "--trustdesk.eval.report-path=${projectDir}/docs/EVAL_REPORT.md"]
+}

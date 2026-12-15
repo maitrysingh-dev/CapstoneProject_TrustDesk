@@ -1,0 +1,10 @@
+pluginManagement {
+    repositories {
+        // Spring Boot's Gradle plugin and its markers are published to Maven Central too,
+        // so builds work even where the Gradle Plugin Portal is unreachable.
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'trustdesk'
